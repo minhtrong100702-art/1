@@ -1,0 +1,2425 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Mind - Trường học tích cực thông minh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.6); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .nav-btn.active {
+            background: rgba(255,255,255,0.3);
+            font-weight: bold;
+        }
+        
+        .screen {
+            display: block;
+        }
+        
+        .screen.hidden {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-gradient-to-br from-blue-50 to-purple-50 font-sans">
+  <div class="min-h-full flex flex-col"><!-- Header -->
+   <header class="gradient-bg text-white py-4 px-4 shadow-lg">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-4">
+      <h1 id="app-title" class="text-2xl md:text-3xl font-bold mb-1">Happy Mind – Trường học tích cực thông minh</h1>
+      <p id="welcome-message" class="text-sm opacity-90">Chào mừng đến với không gian học tập hạnh phúc!</p>
+     </div><!-- Navigation Bar -->
+     <nav class="bg-white bg-opacity-20 rounded-lg p-2">
+      <div class="flex flex-wrap justify-center gap-2 text-sm"><button onclick="showScreen('home')" class="nav-btn active px-4 py-2 rounded-lg transition-colors">Trang chủ</button> <button onclick="showScreen('emotion-data')" class="nav-btn px-4 py-2 rounded-lg transition-colors">Dữ liệu cảm xúc</button> <button onclick="showScreen('challenges')" class="nav-btn px-4 py-2 rounded-lg transition-colors">Thử thách</button> <button onclick="showScreen('zen-room')" class="nav-btn px-4 py-2 rounded-lg transition-colors">Phòng Zen</button> <button onclick="showScreen('events')" class="nav-btn px-4 py-2 rounded-lg transition-colors">Sự kiện</button>
+      </div>
+     </nav>
+    </div>
+   </header><!-- Main Dashboard -->
+   <main class="flex-1 py-8 px-4">
+    <div class="max-w-6xl mx-auto"><!-- Screen Container -->
+     <div id="screen-container"><!-- Home Screen -->
+      <div id="home-screen" class="screen active"><!-- Happiness Energy Circle -->
+       <div class="text-center mb-8">
+        <div class="relative inline-block">
+         <div class="w-48 h-48 mx-auto bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-2xl pulse-glow">
+          <div class="text-center text-white">
+           <div class="text-6xl mb-2">
+            🌟
+           </div>
+           <div class="text-lg font-bold">
+            Chỉ số hạnh phúc
+           </div>
+           <div class="text-sm opacity-90">
+            học tập hôm nay
+           </div>
+           <div class="mt-2">
+            <div class="text-2xl font-bold" id="happiness-score">
+             85%
+            </div>
+            <div class="text-xs">
+             Tích cực: <span id="positive-rate">75%</span> | Căng thẳng: <span id="stress-rate">15%</span>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Enhanced Beautiful Menu Grid -->
+       <div class="flex justify-center mb-8">
+        <div class="relative w-96 h-96"><!-- Animated Background Circles -->
+         <div class="absolute inset-0 rounded-full bg-gradient-to-br from-blue-100 to-purple-100 opacity-30 animate-pulse"></div>
+         <div class="absolute inset-4 rounded-full bg-gradient-to-br from-pink-100 to-yellow-100 opacity-20 animate-pulse" style="animation-delay: 1s"></div><!-- Center Hub -->
+         <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-gradient-to-br from-purple-500 via-pink-500 to-red-500 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-2xl pulse-glow">
+          <div class="text-center">
+           <div class="text-2xl mb-1">
+            🌟
+           </div>
+           <div class="text-xs">
+            Menu
+           </div>
+          </div>
+         </div><!-- Enhanced Module Circles --> <!-- Smart Break Game -->
+         <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full shadow-2xl flex items-center justify-center cursor-pointer card-hover border-4 border-white" onclick="playSound('click'); openModule('smart-break')">
+          <div class="text-center text-white">
+           <div class="text-3xl float-animation mb-1">
+            ⏸️
+           </div>
+           <div class="text-xs font-bold">
+            Trò chơi
+           </div>
+           <div class="text-xs font-bold">
+            Thư giãn
+           </div>
+          </div>
+         </div><!-- ZenRoom Meditation -->
+         <div class="absolute top-1/4 right-0 transform translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-to-br from-green-400 to-green-600 rounded-full shadow-2xl flex items-center justify-center cursor-pointer card-hover border-4 border-white" onclick="playSound('zen'); openModule('zen-room')" style="animation-delay: 0.5s">
+          <div class="text-center text-white">
+           <div class="text-3xl float-animation mb-1" style="animation-delay: 0.5s">
+            🧘
+           </div>
+           <div class="text-xs font-bold">
+            Phòng
+           </div>
+           <div class="text-xs font-bold">
+            Thiền
+           </div>
+          </div>
+         </div><!-- Emotion Game -->
+         <div class="absolute bottom-1/4 right-0 transform translate-x-1/2 translate-y-1/2 w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-2xl flex items-center justify-center cursor-pointer card-hover border-4 border-white" onclick="playSound('happy'); openModule('emotion-map')" style="animation-delay: 1s">
+          <div class="text-center text-white">
+           <div class="text-3xl float-animation mb-1" style="animation-delay: 1s">
+            😊
+           </div>
+           <div class="text-xs font-bold">
+            Trò chơi
+           </div>
+           <div class="text-xs font-bold">
+            Cảm xúc
+           </div>
+          </div>
+         </div><!-- Mission Adventure -->
+         <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-24 h-24 bg-gradient-to-br from-red-400 to-pink-500 rounded-full shadow-2xl flex items-center justify-center cursor-pointer card-hover border-4 border-white" onclick="playSound('mission'); openModule('mission-5')" style="animation-delay: 1.5s">
+          <div class="text-center text-white">
+           <div class="text-3xl float-animation mb-1" style="animation-delay: 1.5s">
+            🎯
+           </div>
+           <div class="text-xs font-bold">
+            Phiêu lưu
+           </div>
+           <div class="text-xs font-bold">
+            Học tập
+           </div>
+          </div>
+         </div><!-- Happy Week Festival -->
+         <div class="absolute bottom-1/4 left-0 transform -translate-x-1/2 translate-y-1/2 w-24 h-24 bg-gradient-to-br from-purple-400 to-indigo-500 rounded-full shadow-2xl flex items-center justify-center cursor-pointer card-hover border-4 border-white" onclick="playSound('celebration'); openModule('happy-week')" style="animation-delay: 2s">
+          <div class="text-center text-white">
+           <div class="text-3xl float-animation mb-1" style="animation-delay: 2s">
+            🌈
+           </div>
+           <div class="text-xs font-bold">
+            Lễ hội
+           </div>
+           <div class="text-xs font-bold">
+            Hạnh phúc
+           </div>
+          </div>
+         </div><!-- Connecting Lines Animation -->
+         <svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: -1;"><defs>
+           <lineargradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:rgba(139,69,19,0.3);stop-opacity:1" />
+            <stop offset="100%" style="stop-color:rgba(255,20,147,0.3);stop-opacity:1" />
+           </lineargradient>
+          </defs> <circle cx="192" cy="192" r="120" fill="none" stroke="url(#lineGradient)" stroke-width="2" stroke-dasharray="10,5" opacity="0.4">
+           <animatetransform attributename="transform" attributetype="XML" type="rotate" from="0 192 192" to="360 192 192" dur="20s" repeatcount="indefinite" />
+          </circle>
+         </svg>
+        </div>
+       </div><!-- Activity Feed -->
+       <div class="bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">📊 Hoạt động gần đây</h2>
+        <div id="activity-feed" class="space-y-3">
+         <div class="text-gray-500 text-center py-8">
+          Chưa có hoạt động nào. Hãy bắt đầu khám phá các module!
+         </div>
+        </div>
+       </div>
+      </div><!-- Emotion Data Screen -->
+      <div id="emotion-data-screen" class="screen hidden">
+       <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">📊 Dữ liệu cảm xúc lớp học</h2><!-- Emotion Chart -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+         <div class="bg-gradient-to-br from-blue-50 to-purple-50 p-6 rounded-lg">
+          <h3 class="text-lg font-semibold mb-4">Biểu đồ cảm xúc tuần này</h3>
+          <div class="space-y-3">
+           <div class="flex items-center justify-between"><span class="flex items-center"><span class="text-2xl mr-2">😄</span> Rất vui</span>
+            <div class="w-32 bg-gray-200 rounded-full h-3">
+             <div class="bg-green-500 h-3 rounded-full" style="width: 45%"></div>
+            </div><span class="text-sm font-semibold">45%</span>
+           </div>
+           <div class="flex items-center justify-between"><span class="flex items-center"><span class="text-2xl mr-2">😊</span> Vui</span>
+            <div class="w-32 bg-gray-200 rounded-full h-3">
+             <div class="bg-blue-500 h-3 rounded-full" style="width: 30%"></div>
+            </div><span class="text-sm font-semibold">30%</span>
+           </div>
+           <div class="flex items-center justify-between"><span class="flex items-center"><span class="text-2xl mr-2">😐</span> Bình thường</span>
+            <div class="w-32 bg-gray-200 rounded-full h-3">
+             <div class="bg-yellow-500 h-3 rounded-full" style="width: 15%"></div>
+            </div><span class="text-sm font-semibold">15%</span>
+           </div>
+           <div class="flex items-center justify-between"><span class="flex items-center"><span class="text-2xl mr-2">😔</span> Buồn</span>
+            <div class="w-32 bg-gray-200 rounded-full h-3">
+             <div class="bg-orange-500 h-3 rounded-full" style="width: 7%"></div>
+            </div><span class="text-sm font-semibold">7%</span>
+           </div>
+           <div class="flex items-center justify-between"><span class="flex items-center"><span class="text-2xl mr-2">😰</span> Căng thẳng</span>
+            <div class="w-32 bg-gray-200 rounded-full h-3">
+             <div class="bg-red-500 h-3 rounded-full" style="width: 3%"></div>
+            </div><span class="text-sm font-semibold">3%</span>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-green-50 to-blue-50 p-6 rounded-lg">
+          <h3 class="text-lg font-semibold mb-4">Học sinh cần hỗ trợ</h3>
+          <div class="space-y-3">
+           <div class="bg-white p-3 rounded-lg flex items-center justify-between"><span class="text-sm">Nguyễn Văn A</span> <button onclick="sendEncouragement('Nguyễn Văn A')" class="bg-pink-500 text-white px-3 py-1 rounded text-xs hover:bg-pink-600 transition-colors"> Gửi động viên </button>
+           </div>
+           <div class="bg-white p-3 rounded-lg flex items-center justify-between"><span class="text-sm">Trần Thị B</span> <button onclick="sendEncouragement('Trần Thị B')" class="bg-pink-500 text-white px-3 py-1 rounded text-xs hover:bg-pink-600 transition-colors"> Gửi động viên </button>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Challenges Screen -->
+      <div id="challenges-screen" class="screen hidden">
+       <div class="bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">🎯 Thử thách học tập</h2><!-- Daily Challenge -->
+        <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg p-6 mb-6">
+         <h3 class="text-xl font-bold mb-2">Thử thách hôm nay</h3>
+         <p class="mb-4" id="daily-challenge">Giải bài toán: Nếu một hình vuông có chu vi 20cm, diện tích của nó là bao nhiêu?</p><button onclick="startDailyChallenge()" class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors"> Bắt đầu thử thách </button>
+        </div><!-- Achievement Gallery -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+         <div class="bg-gradient-to-br from-yellow-400 to-orange-500 p-6 rounded-lg text-white">
+          <h3 class="text-lg font-bold mb-4">🏆 Tủ thành tích cá nhân</h3>
+          <div class="grid grid-cols-4 gap-2">
+           <div class="bg-white bg-opacity-20 rounded-lg p-2 text-center">
+            <div class="text-2xl">
+             🥇
+            </div>
+            <div class="text-xs">
+             Toán
+            </div>
+           </div>
+           <div class="bg-white bg-opacity-20 rounded-lg p-2 text-center">
+            <div class="text-2xl">
+             🥈
+            </div>
+            <div class="text-xs">
+             Văn
+            </div>
+           </div>
+           <div class="bg-white bg-opacity-20 rounded-lg p-2 text-center">
+            <div class="text-2xl">
+             🥉
+            </div>
+            <div class="text-xs">
+             Anh
+            </div>
+           </div>
+           <div class="bg-white bg-opacity-20 rounded-lg p-2 text-center">
+            <div class="text-2xl">
+             🏅
+            </div>
+            <div class="text-xs">
+             Cảm xúc
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-green-400 to-blue-500 p-6 rounded-lg text-white">
+          <h3 class="text-lg font-bold mb-4">📈 Thống kê</h3>
+          <div class="space-y-2">
+           <div class="flex justify-between"><span>Thử thách hoàn thành:</span> <span class="font-bold">47/50</span>
+           </div>
+           <div class="flex justify-between"><span>Streak hiện tại:</span> <span class="font-bold">12 ngày</span>
+           </div>
+           <div class="flex justify-between"><span>Điểm trung bình:</span> <span class="font-bold">8.5/10</span>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Zen Room Screen -->
+      <div id="zen-room-screen" class="screen hidden">
+       <div class="bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">🧘 Phòng thư giãn ảo - ZenRoom</h2><!-- 3D Room Map -->
+        <div class="bg-gradient-to-br from-blue-100 to-purple-100 rounded-lg p-8 mb-6 relative min-h-[400px]">
+         <h3 class="text-center text-lg font-semibold mb-6">Bản đồ phòng thư giãn</h3><!-- Room Areas -->
+         <div class="grid grid-cols-2 gap-8 h-full"><!-- Breathing & Meditation Area -->
+          <div class="bg-green-200 rounded-lg p-4 cursor-pointer hover:bg-green-300 transition-colors card-hover" onclick="enterZenArea('breathing')">
+           <div class="text-center">
+            <div class="text-4xl mb-2">
+             🌿
+            </div>
+            <h4 class="font-semibold">Khu hít thở &amp; thiền</h4>
+            <p class="text-sm text-gray-600">3 phút thư giãn</p>
+           </div>
+          </div><!-- Music Area -->
+          <div class="bg-blue-200 rounded-lg p-4 cursor-pointer hover:bg-blue-300 transition-colors card-hover" onclick="enterZenArea('music')">
+           <div class="text-center">
+            <div class="text-4xl mb-2">
+             🎵
+            </div>
+            <h4 class="font-semibold">Khu âm nhạc học đường</h4>
+            <p class="text-sm text-gray-600">Nhạc thư giãn</p>
+           </div>
+          </div><!-- Inspiration Corner -->
+          <div class="bg-yellow-200 rounded-lg p-4 cursor-pointer hover:bg-yellow-300 transition-colors card-hover" onclick="enterZenArea('inspiration')">
+           <div class="text-center">
+            <div class="text-4xl mb-2">
+             💡
+            </div>
+            <h4 class="font-semibold">Góc cảm hứng</h4>
+            <p class="text-sm text-gray-600">Câu chuyện động lực</p>
+           </div>
+          </div><!-- Creative Area -->
+          <div class="bg-pink-200 rounded-lg p-4 cursor-pointer hover:bg-pink-300 transition-colors card-hover" onclick="enterZenArea('creative')">
+           <div class="text-center">
+            <div class="text-4xl mb-2">
+             🎨
+            </div>
+            <h4 class="font-semibold">Khu sáng tạo học sinh</h4>
+            <p class="text-sm text-gray-600">Chia sẻ tác phẩm</p>
+           </div>
+          </div>
+         </div>
+        </div><!-- Comment & Wishes Section -->
+        <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-6">
+         <h3 class="text-lg font-semibold mb-4">💌 Gửi lời chúc tích cực</h3>
+         <div class="flex gap-4"><input type="text" id="zen-message" placeholder="Viết lời chúc tích cực cho bạn bè..." class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"> <button onclick="sendZenMessage()" class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition-colors"> Gửi </button>
+         </div>
+        </div>
+       </div>
+      </div><!-- Events Screen -->
+      <div id="events-screen" class="screen hidden">
+       <div class="bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">🌈 Happy Learning Week</h2><!-- Weekly Calendar -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
+         <div class="bg-gradient-to-br from-red-400 to-pink-500 text-white p-4 rounded-lg text-center">
+          <h3 class="font-bold">Thứ Hai</h3>
+          <div class="text-2xl my-2">
+           🎯
+          </div>
+          <p class="text-sm">Ngày thử thách</p>
+         </div>
+         <div class="bg-gradient-to-br from-orange-400 to-yellow-500 text-white p-4 rounded-lg text-center">
+          <h3 class="font-bold">Thứ Ba</h3>
+          <div class="text-2xl my-2">
+           🎨
+          </div>
+          <p class="text-sm">Ngày sáng tạo</p>
+         </div>
+         <div class="bg-gradient-to-br from-green-400 to-blue-500 text-white p-4 rounded-lg text-center">
+          <h3 class="font-bold">Thứ Tư</h3>
+          <div class="text-2xl my-2">
+           🤝
+          </div>
+          <p class="text-sm">Ngày chia sẻ</p>
+         </div>
+         <div class="bg-gradient-to-br from-blue-400 to-purple-500 text-white p-4 rounded-lg text-center">
+          <h3 class="font-bold">Thứ Năm</h3>
+          <div class="text-2xl my-2">
+           🏆
+          </div>
+          <p class="text-sm">Ngày thi đấu</p>
+         </div>
+         <div class="bg-gradient-to-br from-purple-400 to-pink-500 text-white p-4 rounded-lg text-center">
+          <h3 class="font-bold">Thứ Sáu</h3>
+          <div class="text-2xl my-2">
+           🎉
+          </div>
+          <p class="text-sm">Ngày tổng kết</p>
+         </div>
+        </div><!-- Happy Points Display -->
+        <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg p-6 mb-6">
+         <div class="flex items-center justify-between">
+          <div>
+           <h3 class="text-xl font-bold mb-2">🏆 Happy Points của bạn</h3>
+           <p class="text-sm opacity-90">Điểm tích lũy từ các thử thách Mission 5′</p>
+          </div>
+          <div class="text-right">
+           <div class="text-4xl font-bold" id="happy-points-display">
+            0
+           </div>
+           <div class="text-sm opacity-90">
+            điểm
+           </div>
+          </div>
+         </div>
+         <div class="mt-4 bg-white bg-opacity-20 rounded-full h-3">
+          <div id="happy-points-progress" class="bg-white h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+         </div>
+         <p class="text-xs mt-2 opacity-75">Mục tiêu tuần: 100 điểm</p>
+        </div><!-- Features -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+         <div class="bg-gradient-to-br from-yellow-400 to-orange-500 text-white p-6 rounded-lg">
+          <h3 class="text-lg font-bold mb-4">📸 Chia sẻ ảnh hoạt động</h3>
+          <p class="text-sm mb-4">Tải lên và chia sẻ những khoảnh khắc đẹp trong tuần học tập</p><button onclick="sharePhoto()" class="bg-white text-orange-600 px-4 py-2 rounded font-semibold hover:bg-gray-100 transition-colors"> Chia sẻ ảnh </button>
+         </div>
+         <div class="bg-gradient-to-br from-pink-400 to-red-500 text-white p-6 rounded-lg">
+          <h3 class="text-lg font-bold mb-4">🏅 Bình chọn học sinh truyền cảm hứng</h3>
+          <p class="text-sm mb-4">Bình chọn bạn học sinh tích cực nhất tuần này</p><button onclick="voteStudent()" class="bg-white text-red-600 px-4 py-2 rounded font-semibold hover:bg-gray-100 transition-colors"> Bình chọn </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main><!-- Module Modals -->
+   <div id="modal-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50" onclick="closeModal()">
+    <div class="flex items-center justify-center min-h-full p-2 md:p-4">
+     <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm md:max-w-2xl max-h-[95%] md:max-h-[90%] overflow-hidden" onclick="event.stopPropagation()">
+      <div id="modal-content" class="overflow-y-auto max-h-full"></div>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="bg-gray-800 text-white py-4 px-4 text-center">
+    <p id="footer-text">© 2024 Happy Mind School</p>
+   </footer>
+  </div>
+  <script>
+        // Configuration
+        const defaultConfig = {
+            app_title: "Happy Mind – Trường học tích cực thông minh",
+            welcome_message: "Chào mừng đến với không gian học tập hạnh phúc!",
+            footer_text: "© 2024 Happy Mind School"
+        };
+
+        let currentData = [];
+        let isLoading = false;
+
+        // Data SDK Handler
+        const dataHandler = {
+            onDataChanged(data) {
+                currentData = data;
+                updateActivityFeed(data);
+            }
+        };
+
+        // Initialize SDKs
+        async function initializeApp() {
+            // Initialize Data SDK
+            const initResult = await window.dataSdk.init(dataHandler);
+            if (!initResult.isOk) {
+                console.error("Failed to initialize data SDK");
+            }
+
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        document.getElementById('app-title').textContent = config.app_title || defaultConfig.app_title;
+                        document.getElementById('welcome-message').textContent = config.welcome_message || defaultConfig.welcome_message;
+                        document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["app_title", config.app_title || defaultConfig.app_title],
+                        ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+                        ["footer_text", config.footer_text || defaultConfig.footer_text]
+                    ])
+                });
+            }
+        }
+
+        // Module Functions
+        function openModule(moduleType) {
+            const modules = {
+                'smart-break': createSmartBreakModule,
+                'zen-room': createZenRoomModule,
+                'emotion-map': createEmotionMapModule,
+                'mission-5': createMission5Module,
+                'happy-week': createHappyWeekModule
+            };
+
+            const moduleContent = modules[moduleType]();
+            document.getElementById('modal-content').innerHTML = moduleContent;
+            document.getElementById('modal-overlay').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+        }
+
+        function createSmartBreakModule() {
+            return `
+                <div class="p-4 md:p-6 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-4 md:mb-6">
+                        <h2 class="text-lg md:text-2xl font-bold text-gray-800">🎮 Trò chơi thư giãn Smart Break</h2>
+                        <button onclick="playSound('click'); closeModal()" class="text-gray-500 hover:text-gray-700 text-xl md:text-2xl">&times;</button>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3 md:gap-4 mb-4 md:mb-6">
+                        <button onclick="playSound('zen'); startBreathingGame()" class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white p-3 md:p-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                            <div class="text-2xl md:text-3xl mb-1 md:mb-2">🫁</div>
+                            <div class="font-bold text-sm md:text-base">Trò chơi hít thở</div>
+                            <div class="text-xs md:text-sm opacity-90">Theo nhịp bong bóng</div>
+                        </button>
+                        <button onclick="playSound('happy'); startColorGame()" class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white p-3 md:p-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                            <div class="text-2xl md:text-3xl mb-1 md:mb-2">🌈</div>
+                            <div class="font-bold text-sm md:text-base">Trò chơi màu sắc</div>
+                            <div class="text-xs md:text-sm opacity-90">Thư giãn với màu</div>
+                        </button>
+                        <button onclick="playSound('notification'); startMemoryGame()" class="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white p-3 md:p-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                            <div class="text-2xl md:text-3xl mb-1 md:mb-2">🧠</div>
+                            <div class="font-bold text-sm md:text-base">Trò chơi trí nhớ</div>
+                            <div class="text-xs md:text-sm opacity-90">Nhẹ nhàng tập trung</div>
+                        </button>
+                        <button onclick="playSound('celebration'); startStretchGame()" class="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white p-3 md:p-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                            <div class="text-2xl md:text-3xl mb-1 md:mb-2">🤸</div>
+                            <div class="font-bold text-sm md:text-base">Trò chơi vận động</div>
+                            <div class="text-xs md:text-sm opacity-90">Duỗi người vui vẻ</div>
+                        </button>
+                    </div>
+                    
+                    <div id="break-content" class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-4 md:p-6 min-h-[200px] md:min-h-[300px] flex items-center justify-center text-gray-500">
+                        <div class="text-center">
+                            <div class="text-4xl md:text-6xl mb-2 md:mb-4">🎮</div>
+                            <h3 class="text-lg md:text-xl font-semibold text-gray-700 mb-1 md:mb-2">Chọn trò chơi thư giãn</h3>
+                            <p class="text-sm md:text-base text-gray-600">Mỗi trò chơi giúp bạn thư giãn theo cách khác nhau!</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createZenRoomModule() {
+            return `
+                <div class="p-4 md:p-6 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-4 md:mb-6">
+                        <h2 class="text-lg md:text-2xl font-bold text-gray-800">🧘 ZenRoom - Phòng thư giãn ảo</h2>
+                        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-xl md:text-2xl">&times;</button>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-4 md:mb-6">
+                        <button onclick="startMeditation()" class="bg-indigo-500 hover:bg-indigo-600 text-white p-3 md:p-4 rounded-lg transition-colors text-sm md:text-base">
+                            <div class="text-lg md:text-xl mb-1">🧘‍♀️</div>
+                            <div>Thiền định</div>
+                        </button>
+                        <button onclick="showMeditationBell()" class="bg-amber-600 hover:bg-amber-700 text-white p-3 md:p-4 rounded-lg transition-colors text-sm md:text-base">
+                            <div class="text-lg md:text-xl mb-1">🔔</div>
+                            <div>Cái mõ thiền</div>
+                        </button>
+                        <button onclick="playRelaxingMusic()" class="bg-pink-500 hover:bg-pink-600 text-white p-3 md:p-4 rounded-lg transition-colors text-sm md:text-base">
+                            <div class="text-lg md:text-xl mb-1">🎵</div>
+                            <div>Nhạc thư giãn</div>
+                        </button>
+                        <button onclick="readInspiration()" class="bg-yellow-500 hover:bg-yellow-600 text-white p-3 md:p-4 rounded-lg transition-colors text-sm md:text-base">
+                            <div class="text-lg md:text-xl mb-1">📖</div>
+                            <div>Truyền cảm hứng</div>
+                        </button>
+                    </div>
+                    
+                    <div id="zen-content" class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-4 md:p-6 min-h-[200px] md:min-h-[300px]">
+                        <div class="text-center">
+                            <div class="text-4xl md:text-6xl mb-2 md:mb-4">🌸</div>
+                            <h3 class="text-lg md:text-xl font-semibold text-gray-700 mb-1 md:mb-2">Chào mừng đến ZenRoom</h3>
+                            <p class="text-sm md:text-base text-gray-600">Không gian yên tĩnh để tâm hồn được nghỉ ngơi và phục hồi</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createEmotionMapModule() {
+            return `
+                <div class="p-4 md:p-6 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-4 md:mb-6">
+                        <h2 class="text-lg md:text-2xl font-bold text-gray-800">💬 Bản đồ cảm xúc lớp học</h2>
+                        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-xl md:text-2xl">&times;</button>
+                    </div>
+                    
+                    <div class="mb-4 md:mb-6">
+                        <h3 class="text-base md:text-lg font-semibold mb-3">Hôm nay bạn cảm thấy thế nào?</h3>
+                        <div class="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-3">
+                            <button onclick="recordEmotion('very-happy')" class="emotion-btn bg-green-100 hover:bg-green-200 p-2 md:p-3 rounded-lg text-center transition-colors">
+                                <div class="text-2xl md:text-3xl mb-1">😄</div>
+                                <div class="text-xs md:text-sm">Rất vui</div>
+                            </button>
+                            <button onclick="recordEmotion('happy')" class="emotion-btn bg-blue-100 hover:bg-blue-200 p-2 md:p-3 rounded-lg text-center transition-colors">
+                                <div class="text-2xl md:text-3xl mb-1">😊</div>
+                                <div class="text-xs md:text-sm">Vui</div>
+                            </button>
+                            <button onclick="recordEmotion('neutral')" class="emotion-btn bg-yellow-100 hover:bg-yellow-200 p-2 md:p-3 rounded-lg text-center transition-colors">
+                                <div class="text-2xl md:text-3xl mb-1">😐</div>
+                                <div class="text-xs md:text-sm">Bình thường</div>
+                            </button>
+                            <button onclick="recordEmotion('sad')" class="emotion-btn bg-orange-100 hover:bg-orange-200 p-2 md:p-3 rounded-lg text-center transition-colors">
+                                <div class="text-2xl md:text-3xl mb-1">😔</div>
+                                <div class="text-xs md:text-sm">Buồn</div>
+                            </button>
+                            <button onclick="recordEmotion('stressed')" class="emotion-btn bg-red-100 hover:bg-red-200 p-2 md:p-3 rounded-lg text-center transition-colors">
+                                <div class="text-2xl md:text-3xl mb-1">😰</div>
+                                <div class="text-xs md:text-sm">Căng thẳng</div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-3 md:p-4">
+                        <h4 class="font-semibold mb-2 text-sm md:text-base">Cảm xúc lớp học hôm nay:</h4>
+                        <div id="emotion-chart" class="text-center text-gray-500 text-sm md:text-base">
+                            Chưa có dữ liệu cảm xúc nào được ghi nhận
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createMission5Module() {
+            return `
+                <div class="p-4 md:p-6 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-4 md:mb-6">
+                        <h2 class="text-lg md:text-2xl font-bold text-gray-800">🎯 Mission 5′ - Thử thách học tập</h2>
+                        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-xl md:text-2xl">&times;</button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg p-4 md:p-6 mb-4 md:mb-6">
+                        <h3 class="text-lg md:text-xl font-bold mb-2">Thử thách hôm nay</h3>
+                        <p class="mb-3 md:mb-4 text-sm md:text-base">Hoàn thành câu hỏi trong 5 phút để nhận huy hiệu!</p>
+                        <button onclick="startMission()" class="bg-white text-purple-600 px-4 md:px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-sm md:text-base">
+                            Bắt đầu thử thách
+                        </button>
+                    </div>
+                    
+                    <div id="mission-content" class="space-y-3 md:space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                            <div class="bg-blue-50 p-3 md:p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2 text-sm md:text-base">🏆 Huy hiệu đã đạt</h4>
+                                <div class="text-xl md:text-2xl">🥇🥈🥉</div>
+                                <p class="text-xs md:text-sm text-blue-600 mt-2">3 huy hiệu tuần này</p>
+                            </div>
+                            <div class="bg-green-50 p-3 md:p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2 text-sm md:text-base">📊 Thống kê</h4>
+                                <p class="text-xs md:text-sm text-green-600">Tỷ lệ hoàn thành: 85%</p>
+                                <p class="text-xs md:text-sm text-green-600">Streak: 5 ngày</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createHappyWeekModule() {
+            return `
+                <div class="p-4 md:p-6 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-4 md:mb-6">
+                        <h2 class="text-lg md:text-2xl font-bold text-gray-800">🌈 Happy Learning Week</h2>
+                        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-xl md:text-2xl">&times;</button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-6">
+                        <div class="bg-gradient-to-br from-yellow-400 to-orange-500 text-white p-4 md:p-6 rounded-lg">
+                            <h3 class="text-base md:text-lg font-bold mb-2">📅 Kế hoạch tuần</h3>
+                            <p class="text-xs md:text-sm opacity-90 mb-3">Lên kế hoạch các hoạt động tích cực cho cả tuần</p>
+                            <button onclick="planWeek()" class="bg-white text-orange-600 px-3 md:px-4 py-2 rounded font-semibold text-xs md:text-sm hover:bg-gray-100 transition-colors">
+                                Lập kế hoạch
+                            </button>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-pink-400 to-red-500 text-white p-4 md:p-6 rounded-lg">
+                            <h3 class="text-base md:text-lg font-bold mb-2">💌 Hộp thư cảm ơn</h3>
+                            <p class="text-xs md:text-sm opacity-90 mb-3">Gửi lời cảm ơn đến bạn bè và thầy cô</p>
+                            <button onclick="sendThanks()" class="bg-white text-red-600 px-3 md:px-4 py-2 rounded font-semibold text-xs md:text-sm hover:bg-gray-100 transition-colors">
+                                Viết thư
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-3 md:p-4">
+                        <h4 class="font-semibold mb-3 text-sm md:text-base">🎉 Sự kiện sắp tới</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between bg-white p-2 md:p-3 rounded">
+                                <span class="text-xs md:text-sm">Triển lãm trực tuyến</span>
+                                <span class="text-xs text-gray-500">Thứ 6</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white p-2 md:p-3 rounded">
+                                <span class="text-xs md:text-sm">Bình chọn học sinh truyền cảm hứng</span>
+                                <span class="text-xs text-gray-500">Chủ nhật</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Activity Functions
+        async function recordActivity(type, content) {
+            if (isLoading || currentData.length >= 999) {
+                if (currentData.length >= 999) {
+                    showToast("Đã đạt giới hạn 999 hoạt động. Vui lòng xóa một số hoạt động cũ.");
+                }
+                return;
+            }
+
+            isLoading = true;
+            const activity = {
+                id: Date.now().toString(),
+                type: type,
+                content: content,
+                timestamp: new Date().toISOString(),
+                userId: "user1"
+            };
+
+            const result = await window.dataSdk.create(activity);
+            isLoading = false;
+
+            if (result.isOk) {
+                showToast("Đã ghi nhận hoạt động!");
+            } else {
+                showToast("Có lỗi xảy ra khi lưu hoạt động.");
+            }
+        }
+
+        function updateActivityFeed(data) {
+            const feed = document.getElementById('activity-feed');
+            if (!feed) return;
+
+            if (data.length === 0) {
+                feed.innerHTML = '<div class="text-gray-500 text-center py-8">Chưa có hoạt động nào. Hãy bắt đầu khám phá các module!</div>';
+                return;
+            }
+
+            const sortedData = [...data].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            const recentActivities = sortedData.slice(0, 5);
+
+            feed.innerHTML = recentActivities.map(activity => {
+                const date = new Date(activity.timestamp);
+                const timeStr = date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+                
+                return `
+                    <div class="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <div class="text-2xl">${getActivityIcon(activity.type)}</div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-800">${activity.content}</p>
+                                <p class="text-xs text-gray-500">${timeStr}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getActivityIcon(type) {
+            const icons = {
+                'smart-break': '⏸️',
+                'zen-room': '🧘',
+                'emotion': '💬',
+                'mission': '🎯',
+                'happy-week': '🌈'
+            };
+            return icons[type] || '📝';
+        }
+
+        // Interactive Functions
+        function startBreathingGame() {
+            document.getElementById('break-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🫁 Trò chơi hít thở với bong bóng</div>
+                    <p class="text-gray-600 mb-6">Theo dõi bong bóng và thở theo nhịp điệu!</p>
+                    
+                    <div class="relative mx-auto mb-6" style="width: 200px; height: 200px;">
+                        <div id="breathing-bubble" class="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-2xl transition-all duration-4000 ease-in-out">
+                            <span id="breathing-text">Hít vào</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="text-lg font-semibold" id="breathing-instruction">Hít vào sâu khi bong bóng to lên</div>
+                        <div class="text-sm text-gray-600" id="breathing-count">Chu kỳ: 1/5</div>
+                        <button onclick="playSound('success'); stopBreathingGame()" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                            ✅ Hoàn thành
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            let breathingCycle = 0;
+            const maxCycles = 5;
+            
+            function animateBreathing() {
+                if (breathingCycle >= maxCycles) return;
+                
+                const bubble = document.getElementById('breathing-bubble');
+                const text = document.getElementById('breathing-text');
+                const instruction = document.getElementById('breathing-instruction');
+                const count = document.getElementById('breathing-count');
+                
+                if (!bubble) return;
+                
+                // Inhale phase
+                bubble.style.transform = 'scale(1.5)';
+                bubble.style.backgroundColor = '#3B82F6';
+                text.textContent = 'Hít vào';
+                instruction.textContent = 'Hít vào sâu... 4 giây';
+                playSound('zen');
+                
+                setTimeout(() => {
+                    // Hold phase
+                    text.textContent = 'Giữ';
+                    instruction.textContent = 'Giữ hơi thở... 4 giây';
+                }, 4000);
+                
+                setTimeout(() => {
+                    // Exhale phase
+                    bubble.style.transform = 'scale(1)';
+                    bubble.style.backgroundColor = '#8B5CF6';
+                    text.textContent = 'Thở ra';
+                    instruction.textContent = 'Thở ra chậm... 6 giây';
+                    playSound('zen');
+                }, 8000);
+                
+                setTimeout(() => {
+                    breathingCycle++;
+                    count.textContent = `Chu kỳ: ${breathingCycle}/${maxCycles}`;
+                    if (breathingCycle < maxCycles) {
+                        animateBreathing();
+                    } else {
+                        instruction.textContent = '🎉 Hoàn thành! Bạn đã thở rất tốt!';
+                        playSound('celebration');
+                    }
+                }, 14000);
+            }
+            
+            setTimeout(animateBreathing, 1000);
+            recordActivity('smart-break', 'Chơi trò chơi hít thở với bong bóng');
+        }
+
+        function startColorGame() {
+            const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD', '#98D8C8'];
+            let currentColor = 0;
+            
+            document.getElementById('break-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🌈 Trò chơi màu sắc thư giãn</div>
+                    <p class="text-gray-600 mb-6">Nhìn vào màu sắc và cảm nhận sự bình yên</p>
+                    
+                    <div id="color-circle" class="mx-auto mb-6 rounded-full transition-all duration-1000 ease-in-out shadow-2xl" style="width: 200px; height: 200px; background: ${colors[0]};">
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="text-lg font-semibold" id="color-instruction">Thư giãn với màu đỏ san hô</div>
+                        <div class="text-sm text-gray-600" id="color-count">Màu: 1/7</div>
+                        <button onclick="playSound('success'); stopColorGame()" class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition-colors">
+                            ✅ Hoàn thành
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            const colorNames = ['đỏ san hô', 'xanh ngọc', 'xanh dương', 'xanh lá', 'vàng kem', 'tím lavender', 'xanh mint'];
+            
+            function changeColor() {
+                if (currentColor >= colors.length) return;
+                
+                const circle = document.getElementById('color-circle');
+                const instruction = document.getElementById('color-instruction');
+                const count = document.getElementById('color-count');
+                
+                if (!circle) return;
+                
+                circle.style.background = colors[currentColor];
+                instruction.textContent = `Thư giãn với màu ${colorNames[currentColor]}`;
+                count.textContent = `Màu: ${currentColor + 1}/${colors.length}`;
+                
+                playSound('happy');
+                currentColor++;
+                
+                if (currentColor < colors.length) {
+                    setTimeout(changeColor, 2000);
+                } else {
+                    setTimeout(() => {
+                        instruction.textContent = '🎨 Hoàn thành! Màu sắc giúp tâm hồn thư thái!';
+                        playSound('celebration');
+                    }, 2000);
+                }
+            }
+            
+            setTimeout(changeColor, 1000);
+            recordActivity('smart-break', 'Chơi trò chơi màu sắc thư giãn');
+        }
+
+        function startMemoryGame() {
+            const emojis = ['🌸', '🌺', '🌻', '🌷', '🌹', '🌼'];
+            let sequence = [];
+            let playerSequence = [];
+            let level = 1;
+            
+            document.getElementById('break-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🧠 Trò chơi trí nhớ nhẹ nhàng</div>
+                    <p class="text-gray-600 mb-6">Ghi nhớ thứ tự các bông hoa xuất hiện</p>
+                    
+                    <div class="mb-4">
+                        <div class="text-lg font-semibold">Cấp độ: <span id="memory-level">1</span></div>
+                        <div class="text-sm text-gray-600" id="memory-status">Quan sát chuỗi hoa...</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-4 max-w-xs mx-auto mb-6">
+                        ${emojis.map((emoji, index) => `
+                            <button id="flower-${index}" onclick="selectFlower(${index})" 
+                                class="w-16 h-16 text-3xl bg-white rounded-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105 disabled:opacity-50" 
+                                disabled>
+                                ${emoji}
+                            </button>
+                        `).join('')}
+                    </div>
+                    
+                    <button onclick="playSound('success'); stopMemoryGame()" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                        ✅ Hoàn thành
+                    </button>
+                </div>
+            `;
+            
+            function generateSequence() {
+                sequence.push(Math.floor(Math.random() * emojis.length));
+            }
+            
+            function showSequence() {
+                document.getElementById('memory-status').textContent = 'Quan sát chuỗi hoa...';
+                playerSequence = [];
+                
+                sequence.forEach((flowerIndex, i) => {
+                    setTimeout(() => {
+                        const button = document.getElementById(`flower-${flowerIndex}`);
+                        button.style.background = '#FFE4E1';
+                        playSound('notification');
+                        
+                        setTimeout(() => {
+                            button.style.background = 'white';
+                            if (i === sequence.length - 1) {
+                                document.getElementById('memory-status').textContent = 'Nhấn theo thứ tự đã thấy!';
+                                enableButtons();
+                            }
+                        }, 600);
+                    }, i * 800);
+                });
+            }
+            
+            function enableButtons() {
+                emojis.forEach((_, index) => {
+                    document.getElementById(`flower-${index}`).disabled = false;
+                });
+            }
+            
+            function disableButtons() {
+                emojis.forEach((_, index) => {
+                    document.getElementById(`flower-${index}`).disabled = true;
+                });
+            }
+            
+            window.selectFlower = function(index) {
+                playerSequence.push(index);
+                playSound('click');
+                
+                if (playerSequence[playerSequence.length - 1] !== sequence[playerSequence.length - 1]) {
+                    document.getElementById('memory-status').textContent = '❌ Sai rồi! Thử lại nhé';
+                    playSound('error');
+                    setTimeout(startNewRound, 1500);
+                    return;
+                }
+                
+                if (playerSequence.length === sequence.length) {
+                    level++;
+                    document.getElementById('memory-level').textContent = level;
+                    document.getElementById('memory-status').textContent = '🎉 Đúng rồi! Cấp độ tiếp theo...';
+                    playSound('success');
+                    setTimeout(startNewRound, 1500);
+                }
+            };
+            
+            function startNewRound() {
+                disableButtons();
+                generateSequence();
+                setTimeout(showSequence, 1000);
+            }
+            
+            // Start first round
+            generateSequence();
+            setTimeout(showSequence, 1000);
+            recordActivity('smart-break', 'Chơi trò chơi trí nhớ nhẹ nhàng');
+        }
+
+        function startStretchGame() {
+            const exercises = [
+                { name: 'Xoay cổ tay', emoji: '✋', duration: 10 },
+                { name: 'Nhún vai', emoji: '🤷', duration: 10 },
+                { name: 'Xoay mắt', emoji: '👀', duration: 8 },
+                { name: 'Duỗi lưng', emoji: '🧘', duration: 15 }
+            ];
+            let currentExercise = 0;
+            
+            document.getElementById('break-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🤸 Trò chơi vận động vui vẻ</div>
+                    <p class="text-gray-600 mb-6">Làm theo hướng dẫn để duỗi người thư giãn!</p>
+                    
+                    <div class="mb-6">
+                        <div class="text-6xl mb-4" id="exercise-emoji">${exercises[0].emoji}</div>
+                        <div class="text-2xl font-bold mb-2" id="exercise-name">${exercises[0].name}</div>
+                        <div class="text-lg text-gray-600 mb-4" id="exercise-instruction">Chuẩn bị...</div>
+                        <div class="text-3xl font-bold text-blue-600" id="exercise-timer">3</div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="text-sm text-gray-600">Bài tập: <span id="exercise-progress">1/${exercises.length}</span></div>
+                        <button onclick="playSound('success'); stopStretchGame()" class="bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                            ✅ Hoàn thành
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            function startExercise() {
+                if (currentExercise >= exercises.length) {
+                    document.getElementById('exercise-instruction').textContent = '🎉 Hoàn thành tất cả bài tập!';
+                    document.getElementById('exercise-timer').textContent = '✅';
+                    playSound('celebration');
+                    return;
+                }
+                
+                const exercise = exercises[currentExercise];
+                document.getElementById('exercise-emoji').textContent = exercise.emoji;
+                document.getElementById('exercise-name').textContent = exercise.name;
+                document.getElementById('exercise-progress').textContent = `${currentExercise + 1}/${exercises.length}`;
+                
+                // Countdown
+                let countdown = 3;
+                const countdownInterval = setInterval(() => {
+                    document.getElementById('exercise-timer').textContent = countdown;
+                    document.getElementById('exercise-instruction').textContent = `Bắt đầu sau ${countdown} giây...`;
+                    playSound('click');
+                    countdown--;
+                    
+                    if (countdown < 0) {
+                        clearInterval(countdownInterval);
+                        startExerciseTimer();
+                    }
+                }, 1000);
+            }
+            
+            function startExerciseTimer() {
+                const exercise = exercises[currentExercise];
+                let timeLeft = exercise.duration;
+                
+                document.getElementById('exercise-instruction').textContent = `Thực hiện ${exercise.name.toLowerCase()}!`;
+                playSound('happy');
+                
+                const exerciseInterval = setInterval(() => {
+                    document.getElementById('exercise-timer').textContent = timeLeft;
+                    timeLeft--;
+                    
+                    if (timeLeft < 0) {
+                        clearInterval(exerciseInterval);
+                        playSound('success');
+                        currentExercise++;
+                        setTimeout(startExercise, 2000);
+                    }
+                }, 1000);
+            }
+            
+            setTimeout(startExercise, 1000);
+            recordActivity('smart-break', 'Chơi trò chơi vận động vui vẻ');
+        }
+
+        function stopBreathingGame() {
+            showToast('🫁 Hoàn thành trò chơi hít thở! Bạn đã thư giãn rất tốt!');
+            setTimeout(() => transitionToZenRoom(), 2000);
+        }
+
+        function stopColorGame() {
+            showToast('🌈 Hoàn thành trò chơi màu sắc! Tâm hồn đã được thư thái!');
+            setTimeout(() => transitionToZenRoom(), 2000);
+        }
+
+        function stopMemoryGame() {
+            showToast('🧠 Hoàn thành trò chơi trí nhớ! Tập trung một cách nhẹ nhàng!');
+            setTimeout(() => transitionToZenRoom(), 2000);
+        }
+
+        function stopStretchGame() {
+            showToast('🤸 Hoàn thành trò chơi vận động! Cơ thể đã được duỗi thẳng!');
+            setTimeout(() => transitionToZenRoom(), 2000);
+        }
+
+        function playNatureSounds() {
+            document.getElementById('break-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-6xl mb-4">🌿</div>
+                    <h3 class="text-xl font-semibold mb-4">Âm thanh thiên nhiên</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="bg-green-100 p-4 rounded-lg hover:bg-green-200 transition-colors">
+                            🌊 Sóng biển
+                        </button>
+                        <button class="bg-green-100 p-4 rounded-lg hover:bg-green-200 transition-colors">
+                            🌧️ Mưa rơi
+                        </button>
+                        <button class="bg-green-100 p-4 rounded-lg hover:bg-green-200 transition-colors">
+                            🐦 Tiếng chim
+                        </button>
+                        <button class="bg-green-100 p-4 rounded-lg hover:bg-green-200 transition-colors">
+                            🍃 Gió lá
+                        </button>
+                    </div>
+                </div>
+            `;
+            recordActivity('smart-break', 'Nghe âm thanh thiên nhiên');
+        }
+
+        function startLightExercise() {
+            document.getElementById('break-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-6xl mb-4">🤸</div>
+                    <h3 class="text-xl font-semibold mb-4">Vận động nhẹ</h3>
+                    <div class="space-y-3">
+                        <div class="bg-orange-100 p-3 rounded-lg">✋ Xoay cổ tay 10 lần</div>
+                        <div class="bg-orange-100 p-3 rounded-lg">🤷 Nhún vai 10 lần</div>
+                        <div class="bg-orange-100 p-3 rounded-lg">👀 Xoay mắt 5 vòng</div>
+                        <div class="bg-orange-100 p-3 rounded-lg">🧘 Duỗi thẳng lưng 30 giây</div>
+                    </div>
+                </div>
+            `;
+            recordActivity('smart-break', 'Thực hiện bài tập vận động nhẹ');
+        }
+
+        function showRelaxationTips() {
+            document.getElementById('break-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-6xl mb-4">💡</div>
+                    <h3 class="text-xl font-semibold mb-4">Mẹo thư giãn</h3>
+                    <div class="text-left space-y-3">
+                        <div class="bg-purple-100 p-3 rounded-lg">🌸 Tập trung vào hơi thở tự nhiên</div>
+                        <div class="bg-purple-100 p-3 rounded-lg">🎵 Nghe nhạc nhẹ nhàng</div>
+                        <div class="bg-purple-100 p-3 rounded-lg">☕ Uống một ngụm nước ấm</div>
+                        <div class="bg-purple-100 p-3 rounded-lg">🌅 Nhìn ra ngoài cửa sổ</div>
+                    </div>
+                </div>
+            `;
+            recordActivity('smart-break', 'Xem mẹo thư giãn');
+        }
+
+        function recordEmotion(emotion) {
+            const emotions = {
+                'very-happy': 'Rất vui 😄',
+                'happy': 'Vui 😊',
+                'neutral': 'Bình thường 😐',
+                'sad': 'Buồn 😔',
+                'stressed': 'Căng thẳng 😰'
+            };
+            
+            // Play different sounds based on emotion
+            if (emotion === 'very-happy' || emotion === 'happy') {
+                playSound('celebration');
+            } else if (emotion === 'neutral') {
+                playSound('click');
+            } else {
+                playSound('zen'); // Calming sound for negative emotions
+            }
+            
+            recordActivity('emotion', `Ghi nhận cảm xúc: ${emotions[emotion]}`);
+            showToast(`Đã ghi nhận cảm xúc: ${emotions[emotion]}`);
+        }
+
+        function startMission() {
+            document.getElementById('mission-content').innerHTML = `
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">🧠 Câu hỏi thử thách</h3>
+                    <p class="mb-4">Nếu 1 + 1 = 2, và 2 + 2 = 4, thì 3 + 3 = ?</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="answerMission('6')" class="bg-white text-purple-600 p-3 rounded font-semibold hover:bg-gray-100 transition-colors">6</button>
+                        <button onclick="answerMission('5')" class="bg-white text-purple-600 p-3 rounded font-semibold hover:bg-gray-100 transition-colors">5</button>
+                        <button onclick="answerMission('7')" class="bg-white text-purple-600 p-3 rounded font-semibold hover:bg-gray-100 transition-colors">7</button>
+                        <button onclick="answerMission('8')" class="bg-white text-purple-600 p-3 rounded font-semibold hover:bg-gray-100 transition-colors">8</button>
+                    </div>
+                </div>
+            `;
+            recordActivity('mission', 'Bắt đầu thử thách Mission 5′');
+        }
+
+        function answerMission(answer) {
+            const isCorrect = answer === '6';
+            const message = isCorrect ? 
+                '🎉 Chính xác! Bạn nhận được huy hiệu 🏆' : 
+                '❌ Chưa đúng, hãy thử lại!';
+            
+            showToast(message);
+            if (isCorrect) {
+                recordActivity('mission', 'Hoàn thành thử thách và nhận huy hiệu');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            // Play notification sound
+            playSound('notification');
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+
+        // Screen Navigation
+        function showScreen(screenName) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+                screen.classList.add('hidden');
+            });
+            
+            // Show selected screen
+            const targetScreen = document.getElementById(screenName + '-screen');
+            if (targetScreen) {
+                targetScreen.classList.remove('hidden');
+                targetScreen.classList.add('active');
+            }
+            
+            // Update navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update Happy Points display when showing events screen
+            if (screenName === 'events') {
+                updateHappyPointsDisplay();
+            }
+        }
+
+        function updateHappyPointsDisplay() {
+            const pointsDisplay = document.getElementById('happy-points-display');
+            const progressBar = document.getElementById('happy-points-progress');
+            
+            if (pointsDisplay && progressBar) {
+                const currentPoints = parseInt(localStorage.getItem('happyPoints') || '0');
+                pointsDisplay.textContent = currentPoints;
+                
+                // Update progress bar (goal: 100 points)
+                const progressPercent = Math.min((currentPoints / 100) * 100, 100);
+                progressBar.style.width = progressPercent + '%';
+            }
+        }
+
+        // New Interactive Functions
+        function sendEncouragement(studentName) {
+            showToast(`Đã gửi lời động viên đến ${studentName}! 💌`);
+            recordActivity('emotion', `Gửi lời động viên đến ${studentName}`);
+        }
+
+        function startDailyChallenge() {
+            const challenges = [
+                "Nếu một hình vuông có chu vi 20cm, diện tích của nó là bao nhiêu?",
+                "Tìm từ đồng nghĩa của 'hạnh phúc'",
+                "What is the past tense of 'go'?",
+                "Hãy kể về một kỷ niệm đẹp của bạn"
+            ];
+            
+            const randomChallenge = challenges[Math.floor(Math.random() * challenges.length)];
+            document.getElementById('daily-challenge').textContent = randomChallenge;
+            
+            showToast("Thử thách mới đã được tạo! 🎯");
+            recordActivity('mission', 'Bắt đầu thử thách học tập mới');
+        }
+
+        function enterZenArea(area) {
+            const areas = {
+                'breathing': 'Khu hít thở & thiền - Bắt đầu thư giãn 3 phút',
+                'music': 'Khu âm nhạc học đường - Nghe nhạc thư giãn',
+                'inspiration': 'Góc cảm hứng - Đọc câu chuyện động lực',
+                'creative': 'Khu sáng tạo học sinh - Chia sẻ tác phẩm'
+            };
+            
+            if (area === 'breathing') {
+                // Start meditation directly for breathing area
+                document.getElementById('zen-content').innerHTML = `
+                    <div class="text-center">
+                        <div class="text-6xl mb-4 pulse-glow">🧘‍♀️</div>
+                        <h3 class="text-xl font-semibold mb-4">Phiên thiền định 5 phút</h3>
+                        <p class="text-gray-600 mb-4">Hãy ngồi thẳng, nhắm mắt và tập trung vào hơi thở</p>
+                        <div class="bg-indigo-100 rounded-full w-40 h-40 mx-auto flex items-center justify-center pulse-glow">
+                            <span class="text-lg font-bold text-indigo-600">Thiền định</span>
+                        </div>
+                        <div class="mt-6">
+                            <button onclick="completeMeditation()" class="bg-indigo-500 text-white px-6 py-2 rounded-lg hover:bg-indigo-600 transition-colors">
+                                ✅ Hoàn thành thiền định
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            showToast(`Đã vào ${areas[area]} 🧘`);
+            recordActivity('zen-room', `Tham gia ${areas[area]}`);
+        }
+
+        function sendZenMessage() {
+            const message = document.getElementById('zen-message').value;
+            if (message.trim()) {
+                showToast("Đã gửi lời chúc tích cực! 💌");
+                recordActivity('zen-room', `Gửi lời chúc: "${message}"`);
+                document.getElementById('zen-message').value = '';
+            }
+        }
+
+        function sharePhoto() {
+            showToast("Tính năng chia sẻ ảnh sẽ sớm có! 📸");
+            recordActivity('happy-week', 'Thử chia sẻ ảnh hoạt động');
+        }
+
+        function voteStudent() {
+            showToast("Đã ghi nhận lượt bình chọn! 🏅");
+            recordActivity('happy-week', 'Tham gia bình chọn học sinh truyền cảm hứng');
+        }
+
+        function planWeek() {
+            showToast("Đã lưu kế hoạch tuần học tập! 📅");
+            recordActivity('happy-week', 'Lập kế hoạch tuần học tập');
+        }
+
+        function sendThanks() {
+            showToast("Đã gửi thư cảm ơn! 💌");
+            recordActivity('happy-week', 'Gửi thư cảm ơn');
+        }
+
+        // Solution Connection Functions
+        function transitionToZenRoom() {
+            closeModal();
+            showScreen('zen-room');
+            showToast("Chuyển sang ZenRoom để thư giãn sâu hơn! 🧘");
+            recordActivity('smart-break', 'Chuyển từ Smart Break sang ZenRoom');
+        }
+
+        function completeMeditation() {
+            // Show emotion check after meditation
+            document.getElementById('zen-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-6xl mb-4">✨</div>
+                    <h3 class="text-xl font-semibold mb-4">Hoàn thành phiên thiền định!</h3>
+                    <p class="text-gray-600 mb-6">Tâm trạng của bạn bây giờ thế nào?</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+                        <button onclick="recordPostZenEmotion('very-happy')" class="emotion-btn bg-green-100 hover:bg-green-200 p-3 rounded-lg text-center transition-colors">
+                            <div class="text-3xl mb-1">😄</div>
+                            <div class="text-sm">Rất vui</div>
+                        </button>
+                        <button onclick="recordPostZenEmotion('happy')" class="emotion-btn bg-blue-100 hover:bg-blue-200 p-3 rounded-lg text-center transition-colors">
+                            <div class="text-3xl mb-1">😊</div>
+                            <div class="text-sm">Vui</div>
+                        </button>
+                        <button onclick="recordPostZenEmotion('neutral')" class="emotion-btn bg-yellow-100 hover:bg-yellow-200 p-3 rounded-lg text-center transition-colors">
+                            <div class="text-3xl mb-1">😐</div>
+                            <div class="text-sm">Bình thường</div>
+                        </button>
+                        <button onclick="recordPostZenEmotion('sad')" class="emotion-btn bg-orange-100 hover:bg-orange-200 p-3 rounded-lg text-center transition-colors">
+                            <div class="text-3xl mb-1">😔</div>
+                            <div class="text-sm">Buồn</div>
+                        </button>
+                        <button onclick="recordPostZenEmotion('stressed')" class="emotion-btn bg-red-100 hover:bg-red-200 p-3 rounded-lg text-center transition-colors">
+                            <div class="text-3xl mb-1">😰</div>
+                            <div class="text-sm">Căng thẳng</div>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                        <p class="text-sm text-blue-700 mb-3">📊 Dữ liệu cảm xúc sẽ được gửi đến bản đồ cảm xúc lớp</p>
+                        <button onclick="viewEmotionMap()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                            Xem bản đồ cảm xúc
+                        </button>
+                    </div>
+                </div>
+            `;
+            recordActivity('zen-room', 'Hoàn thành phiên thiền định');
+        }
+
+        function recordPostZenEmotion(emotion) {
+            const emotions = {
+                'very-happy': 'Rất vui 😄',
+                'happy': 'Vui 😊',
+                'neutral': 'Bình thường 😐',
+                'sad': 'Buồn 😔',
+                'stressed': 'Căng thẳng 😰'
+            };
+            
+            recordActivity('emotion', `Cảm xúc sau thiền định: ${emotions[emotion]}`);
+            showToast(`Đã ghi nhận cảm xúc: ${emotions[emotion]}`);
+            
+            // Auto-suggest mission if negative emotions
+            if (emotion === 'sad' || emotion === 'stressed') {
+                setTimeout(() => {
+                    showMissionSuggestion();
+                }, 2000);
+            }
+        }
+
+        function viewEmotionMap() {
+            closeModal();
+            showScreen('emotion-data');
+            showToast("Chuyển đến bản đồ cảm xúc lớp! 📊");
+            recordActivity('zen-room', 'Chuyển từ ZenRoom sang bản đồ cảm xúc');
+        }
+
+        function showMissionSuggestion() {
+            const suggestionDiv = document.createElement('div');
+            suggestionDiv.className = 'fixed bottom-4 right-4 bg-purple-500 text-white p-4 rounded-lg shadow-lg z-50 max-w-sm';
+            suggestionDiv.innerHTML = `
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">🎯</div>
+                    <div>
+                        <h4 class="font-semibold mb-1">Gợi ý từ hệ thống</h4>
+                        <p class="text-sm mb-3">Hãy thử một thử thách nhẹ nhàng để kích hoạt năng lượng tích cực!</p>
+                        <button onclick="acceptMissionSuggestion()" class="bg-white text-purple-600 px-3 py-1 rounded text-sm font-semibold hover:bg-gray-100 transition-colors mr-2">
+                            Thử ngay
+                        </button>
+                        <button onclick="dismissSuggestion()" class="text-white text-sm underline hover:no-underline">
+                            Để sau
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(suggestionDiv);
+            
+            // Auto dismiss after 10 seconds
+            setTimeout(() => {
+                if (document.body.contains(suggestionDiv)) {
+                    document.body.removeChild(suggestionDiv);
+                }
+            }, 10000);
+        }
+
+        function acceptMissionSuggestion() {
+            dismissSuggestion();
+            closeModal();
+            showScreen('challenges');
+            showToast("Chuyển đến thử thách để kích hoạt năng lượng! 🎯");
+            recordActivity('emotion', 'Chấp nhận gợi ý thử thách từ hệ thống');
+        }
+
+        function dismissSuggestion() {
+            const suggestion = document.querySelector('.fixed.bottom-4.right-4');
+            if (suggestion) {
+                document.body.removeChild(suggestion);
+            }
+        }
+
+        // Enhanced Mission completion with Happy Points
+        let happyPoints = parseInt(localStorage.getItem('happyPoints') || '0');
+
+        function answerMission(answer) {
+            const isCorrect = answer === '6';
+            if (isCorrect) {
+                happyPoints += 10;
+                localStorage.setItem('happyPoints', happyPoints.toString());
+                
+                playSound('success');
+                showToast('🎉 Chính xác! +10 Happy Points! Tổng: ' + happyPoints);
+                recordActivity('mission', 'Hoàn thành thử thách và nhận 10 Happy Points');
+                
+                // Show Happy Week connection
+                setTimeout(() => {
+                    showHappyWeekConnection();
+                }, 2000);
+            } else {
+                playSound('error');
+                showToast('❌ Chưa đúng, hãy thử lại!');
+            }
+        }
+
+        function showHappyWeekConnection() {
+            const connectionDiv = document.createElement('div');
+            connectionDiv.className = 'fixed bottom-4 left-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-white p-4 rounded-lg shadow-lg z-50 max-w-sm';
+            connectionDiv.innerHTML = `
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">🌈</div>
+                    <div>
+                        <h4 class="font-semibold mb-1">Happy Points đã được cộng!</h4>
+                        <p class="text-sm mb-3">Điểm tích cực của bạn đã được thêm vào bảng Happy Learning Week</p>
+                        <button onclick="viewHappyWeek()" class="bg-white text-orange-600 px-3 py-1 rounded text-sm font-semibold hover:bg-gray-100 transition-colors mr-2">
+                            Xem bảng điểm
+                        </button>
+                        <button onclick="dismissConnection()" class="text-white text-sm underline hover:no-underline">
+                            Đóng
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(connectionDiv);
+            
+            setTimeout(() => {
+                if (document.body.contains(connectionDiv)) {
+                    document.body.removeChild(connectionDiv);
+                }
+            }, 8000);
+        }
+
+        function viewHappyWeek() {
+            dismissConnection();
+            closeModal();
+            showScreen('events');
+            showToast("Xem điểm Happy Points trong Happy Learning Week! 🌈");
+            recordActivity('mission', 'Chuyển từ Mission sang Happy Learning Week');
+        }
+
+        function dismissConnection() {
+            const connection = document.querySelector('.fixed.bottom-4.left-4');
+            if (connection) {
+                document.body.removeChild(connection);
+            }
+        }
+
+        // Meditation Bell Functions
+        function showMeditationBell() {
+            document.getElementById('zen-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🔔 Cái mõ thiền tương tác</div>
+                    <p class="text-gray-600 mb-6">Chạm vào cái mõ để tạo ra âm thanh thiền định yên bình</p>
+                    
+                    <div class="relative mx-auto mb-6" style="width: 250px; height: 250px;">
+                        <div id="meditation-bell" 
+                             onclick="ringBell()" 
+                             onmousedown="pressBell()" 
+                             onmouseup="releaseBell()" 
+                             onmouseleave="releaseBell()"
+                             ontouchstart="pressBell()" 
+                             ontouchend="releaseBell()"
+                             class="absolute inset-0 bg-gradient-to-br from-yellow-600 via-amber-500 to-yellow-700 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-2xl cursor-pointer transition-all duration-200 hover:shadow-3xl active:scale-95 select-none">
+                            <div class="text-center">
+                                <div class="text-6xl mb-2">🔔</div>
+                                <div class="text-sm opacity-90">Chạm để gõ</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Ripple effect circles -->
+                        <div id="ripple-1" class="absolute inset-0 rounded-full border-4 border-yellow-400 opacity-0 pointer-events-none"></div>
+                        <div id="ripple-2" class="absolute inset-0 rounded-full border-4 border-yellow-300 opacity-0 pointer-events-none"></div>
+                        <div id="ripple-3" class="absolute inset-0 rounded-full border-4 border-yellow-200 opacity-0 pointer-events-none"></div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="text-lg font-semibold" id="bell-message">Sẵn sàng để thiền định</div>
+                        <div class="text-sm text-gray-600">Số lần gõ: <span id="bell-count">0</span></div>
+                        <div class="flex justify-center space-x-4">
+                            <button onclick="resetBellCount()" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                                🔄 Đặt lại
+                            </button>
+                            <button onclick="startBellMeditation()" class="bg-indigo-500 text-white px-4 py-2 rounded-lg hover:bg-indigo-600 transition-colors">
+                                🧘 Thiền với mõ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            recordActivity('zen-room', 'Sử dụng cái mõ thiền tương tác');
+        }
+
+        let bellCount = 0;
+        let bellRippleTimeout;
+
+        function ringBell() {
+            bellCount++;
+            document.getElementById('bell-count').textContent = bellCount;
+            
+            // Play bell sound
+            playBellSound();
+            
+            // Update message based on bell count
+            const messages = [
+                "Âm thanh thanh tịnh...",
+                "Tâm hồn bắt đầu yên bình...",
+                "Cảm nhận sự tĩnh lặng...",
+                "Hơi thở trở nên đều đặn...",
+                "Tâm trí trong trẻo như nước...",
+                "Năng lượng tích cực lan toa...",
+                "Bình an nội tâm..."
+            ];
+            
+            const messageIndex = Math.min(bellCount - 1, messages.length - 1);
+            document.getElementById('bell-message').textContent = messages[messageIndex];
+            
+            // Create ripple effect
+            createRippleEffect();
+            
+            recordActivity('zen-room', `Gõ cái mõ lần thứ ${bellCount}`);
+        }
+
+        function pressBell() {
+            const bell = document.getElementById('meditation-bell');
+            if (bell) {
+                bell.style.transform = 'scale(0.95)';
+                bell.style.boxShadow = '0 10px 20px rgba(0,0,0,0.3)';
+            }
+        }
+
+        function releaseBell() {
+            const bell = document.getElementById('meditation-bell');
+            if (bell) {
+                bell.style.transform = 'scale(1)';
+                bell.style.boxShadow = '0 20px 40px rgba(0,0,0,0.2)';
+            }
+        }
+
+        function createRippleEffect() {
+            const ripples = ['ripple-1', 'ripple-2', 'ripple-3'];
+            
+            ripples.forEach((rippleId, index) => {
+                const ripple = document.getElementById(rippleId);
+                if (ripple) {
+                    setTimeout(() => {
+                        ripple.style.opacity = '0.6';
+                        ripple.style.transform = 'scale(1.5)';
+                        ripple.style.transition = 'all 1s ease-out';
+                        
+                        setTimeout(() => {
+                            ripple.style.opacity = '0';
+                            ripple.style.transform = 'scale(2)';
+                            
+                            setTimeout(() => {
+                                ripple.style.transition = 'none';
+                                ripple.style.transform = 'scale(1)';
+                            }, 1000);
+                        }, 100);
+                    }, index * 200);
+                }
+            });
+        }
+
+        function resetBellCount() {
+            bellCount = 0;
+            document.getElementById('bell-count').textContent = '0';
+            document.getElementById('bell-message').textContent = 'Sẵn sàng để thiền định';
+            playSound('click');
+        }
+
+        function startBellMeditation() {
+            document.getElementById('zen-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🧘‍♀️ Thiền định với cái mõ</div>
+                    <p class="text-gray-600 mb-6">Gõ mõ 3 lần để bắt đầu, sau đó ngồi yên và lắng nghe</p>
+                    
+                    <div class="relative mx-auto mb-6" style="width: 200px; height: 200px;">
+                        <div id="guided-bell" 
+                             onclick="guidedBellRing()" 
+                             class="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-2xl cursor-pointer transition-all duration-200 hover:shadow-3xl active:scale-95">
+                            <div class="text-center">
+                                <div class="text-5xl mb-2">🔔</div>
+                                <div class="text-sm opacity-90" id="guided-instruction">Gõ lần 1</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="text-lg font-semibold" id="guided-message">Chuẩn bị cho phiên thiền định</div>
+                        <div class="text-sm text-gray-600">Tiến trình: <span id="guided-progress">0/3</span></div>
+                    </div>
+                </div>
+            `;
+            
+            guidedBellCount = 0;
+            recordActivity('zen-room', 'Bắt đầu thiền định có hướng dẫn với cái mõ');
+        }
+
+        let guidedBellCount = 0;
+
+        function guidedBellRing() {
+            guidedBellCount++;
+            playBellSound();
+            
+            const instruction = document.getElementById('guided-instruction');
+            const message = document.getElementById('guided-message');
+            const progress = document.getElementById('guided-progress');
+            
+            progress.textContent = `${guidedBellCount}/3`;
+            
+            if (guidedBellCount < 3) {
+                instruction.textContent = `Gõ lần ${guidedBellCount + 1}`;
+                message.textContent = `Âm thanh thứ ${guidedBellCount} - Tâm hồn đang chuẩn bị...`;
+            } else {
+                instruction.textContent = 'Hoàn thành';
+                message.textContent = 'Bắt đầu thiền định - Hãy ngồi yên và thở sâu';
+                
+                // Start guided meditation
+                setTimeout(() => {
+                    startGuidedMeditationSession();
+                }, 2000);
+            }
+        }
+
+        function startGuidedMeditationSession() {
+            document.getElementById('zen-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-6xl mb-4 pulse-glow">🧘‍♀️</div>
+                    <h3 class="text-xl font-semibold mb-4">Phiên thiền định 5 phút</h3>
+                    <p class="text-gray-600 mb-4">Ngồi thẳng, nhắm mắt và tập trung vào hơi thở</p>
+                    
+                    <div class="bg-indigo-100 rounded-full w-40 h-40 mx-auto flex items-center justify-center pulse-glow mb-6">
+                        <span class="text-lg font-bold text-indigo-600">Thiền định</span>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 mb-6">
+                        <p class="text-sm text-blue-700 mb-2">💡 Hướng dẫn thiền định:</p>
+                        <ul class="text-xs text-blue-600 text-left space-y-1">
+                            <li>• Ngồi thẳng, vai thư giãn</li>
+                            <li>• Nhắm mắt nhẹ nhàng</li>
+                            <li>• Tập trung vào hơi thở tự nhiên</li>
+                            <li>• Khi tâm trí lang thang, nhẹ nhàng đưa về hơi thở</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <button onclick="completeMeditation()" class="bg-indigo-500 text-white px-6 py-2 rounded-lg hover:bg-indigo-600 transition-colors">
+                            ✅ Hoàn thành thiền định
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            recordActivity('zen-room', 'Bắt đầu phiên thiền định có hướng dẫn');
+        }
+
+        // Sound Effects System
+        const soundEffects = {
+            click: () => playTone(800, 100, 'sine'),
+            zen: () => playTone(432, 500, 'sine'),
+            happy: () => playChord([523, 659, 784], 300),
+            mission: () => playSequence([523, 587, 659, 698], 150),
+            celebration: () => playCelebration(),
+            success: () => playSuccess(),
+            error: () => playError(),
+            notification: () => playNotification()
+        };
+
+        function playSound(type) {
+            if (soundEffects[type]) {
+                soundEffects[type]();
+            }
+        }
+
+        function playTone(frequency, duration, type = 'sine') {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+                oscillator.type = type;
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration / 1000);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + duration / 1000);
+            } catch (e) {
+                // Fallback for browsers that don't support Web Audio API
+                console.log('Sound effect:', type);
+            }
+        }
+
+        function playChord(frequencies, duration) {
+            frequencies.forEach((freq, index) => {
+                setTimeout(() => playTone(freq, duration), index * 50);
+            });
+        }
+
+        function playSequence(frequencies, noteDuration) {
+            frequencies.forEach((freq, index) => {
+                setTimeout(() => playTone(freq, noteDuration), index * noteDuration);
+            });
+        }
+
+        function playCelebration() {
+            // Happy celebration melody
+            const melody = [523, 659, 784, 1047, 784, 659, 523];
+            melody.forEach((freq, index) => {
+                setTimeout(() => playTone(freq, 200, 'triangle'), index * 150);
+            });
+        }
+
+        function playSuccess() {
+            playSequence([523, 659, 784], 200);
+        }
+
+        function playError() {
+            playTone(200, 300, 'sawtooth');
+        }
+
+        function playNotification() {
+            playChord([440, 554], 250);
+        }
+
+        // Bell Sound Function
+        function playBellSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Create bell-like sound with harmonics
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.1);
+                oscillator.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.5);
+                
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 2);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 2);
+                
+                // Add second harmonic for richer bell sound
+                const oscillator2 = audioContext.createOscillator();
+                const gainNode2 = audioContext.createGain();
+                
+                oscillator2.connect(gainNode2);
+                gainNode2.connect(audioContext.destination);
+                
+                oscillator2.frequency.setValueAtTime(1200, audioContext.currentTime);
+                oscillator2.frequency.exponentialRampToValueAtTime(600, audioContext.currentTime + 0.1);
+                oscillator2.frequency.exponentialRampToValueAtTime(300, audioContext.currentTime + 0.5);
+                
+                oscillator2.type = 'triangle';
+                
+                gainNode2.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1.5);
+                
+                oscillator2.start(audioContext.currentTime);
+                oscillator2.stop(audioContext.currentTime + 1.5);
+                
+            } catch (e) {
+                // Fallback
+                playTone(800, 1000, 'sine');
+            }
+        }
+
+        // Relaxing Music Function
+        function playRelaxingMusic() {
+            document.getElementById('zen-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🎵 Nhạc thư giãn</div>
+                    <p class="text-gray-600 mb-6">Thưởng thức nhạc thiền định để tâm hồn được bình yên</p>
+                    
+                    <div class="bg-gradient-to-br from-pink-100 to-purple-100 rounded-lg p-6 mb-6">
+                        <div class="text-6xl mb-4">🎼</div>
+                        <h3 class="text-xl font-semibold mb-4">Nhạc Thiền Định Thư Giãn</h3>
+                        
+                        <!-- YouTube Video Embed -->
+                        <div class="relative w-full max-w-md mx-auto mb-4" style="padding-bottom: 56.25%; height: 0;">
+                            <iframe 
+                                src="https://www.youtube.com/embed/QU_ZXKlBk9I?autoplay=0&controls=1&rel=0&modestbranding=1" 
+                                title="Nhạc Thiền Định Thư Giãn"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen
+                                class="absolute top-0 left-0 w-full h-full rounded-lg shadow-lg">
+                            </iframe>
+                        </div>
+                        
+                        <div class="text-sm text-gray-600 mb-4">
+                            🎧 Đeo tai nghe để trải nghiệm tốt nhất
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="text-2xl mb-1">🌊</div>
+                                <div class="font-semibold">Sóng não Alpha</div>
+                                <div class="text-xs text-gray-500">Thư giãn sâu</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="text-2xl mb-1">🧘</div>
+                                <div class="font-semibold">Thiền định</div>
+                                <div class="text-xs text-gray-500">Tập trung tâm trí</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="text-2xl mb-1">😴</div>
+                                <div class="font-semibold">Giấc ngủ ngon</div>
+                                <div class="text-xs text-gray-500">Nghỉ ngơi chất lượng</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="text-lg font-semibold text-purple-700">Đang phát nhạc thư giãn...</div>
+                        <div class="text-sm text-gray-600">Hãy ngồi thoải mái và thư giãn cùng âm nhạc</div>
+                        <div class="flex justify-center space-x-4">
+                            <button onclick="startMusicMeditation()" class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition-colors">
+                                🧘 Thiền với nhạc
+                            </button>
+                            <button onclick="showMusicTips()" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition-colors">
+                                💡 Mẹo nghe nhạc
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            recordActivity('zen-room', 'Nghe nhạc thư giãn từ YouTube');
+        }
+
+        function startMusicMeditation() {
+            document.getElementById('zen-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🎵🧘 Thiền định với nhạc</div>
+                    <p class="text-gray-600 mb-6">Kết hợp thiền định với âm nhạc để đạt trạng thái thư giãn sâu</p>
+                    
+                    <div class="bg-gradient-to-br from-indigo-100 to-purple-100 rounded-lg p-6 mb-6">
+                        <div class="text-6xl mb-4 pulse-glow">🎼</div>
+                        
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-3">Hướng dẫn thiền định với nhạc:</h3>
+                            <div class="text-left space-y-2 text-sm text-gray-700">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-blue-500">1️⃣</span>
+                                    <span>Ngồi thẳng, đặt tay lên đùi</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-blue-500">2️⃣</span>
+                                    <span>Nhắm mắt nhẹ nhàng</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-blue-500">3️⃣</span>
+                                    <span>Để âm nhạc dẫn dắt hơi thở</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-blue-500">4️⃣</span>
+                                    <span>Cảm nhận từng nốt nhạc trong cơ thể</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-blue-500">5️⃣</span>
+                                    <span>Thả lỏng hoàn toàn theo giai điệu</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg mb-4">
+                            <div class="text-lg font-semibold text-purple-600 mb-2">🎯 Mục tiêu phiên này</div>
+                            <div class="text-sm text-gray-600">Đạt trạng thái thư giãn sâu và cân bằng cảm xúc</div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="text-lg font-semibold text-purple-700">Phiên thiền định 10 phút với nhạc</div>
+                        <button onclick="completeMusicMeditation()" class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition-colors">
+                            ✅ Hoàn thành thiền định
+                        </button>
+                    </div>
+                </div>
+            `;
+            recordActivity('zen-room', 'Bắt đầu thiền định với nhạc thư giãn');
+        }
+
+        function showMusicTips() {
+            document.getElementById('zen-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">💡 Mẹo nghe nhạc thư giãn</div>
+                    <p class="text-gray-600 mb-6">Những bí quyết để tận dụng tối đa hiệu quả của âm nhạc thiền định</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <div class="text-3xl mb-2">🎧</div>
+                            <h4 class="font-semibold text-blue-800 mb-2">Thiết bị âm thanh</h4>
+                            <ul class="text-sm text-blue-700 text-left space-y-1">
+                                <li>• Sử dụng tai nghe chất lượng tốt</li>
+                                <li>• Âm lượng vừa phải, không quá to</li>
+                                <li>• Tắt thông báo trên điện thoại</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                            <div class="text-3xl mb-2">🌿</div>
+                            <h4 class="font-semibold text-green-800 mb-2">Môi trường</h4>
+                            <ul class="text-sm text-green-700 text-left space-y-1">
+                                <li>• Chọn không gian yên tĩnh</li>
+                                <li>• Ánh sáng dịu nhẹ</li>
+                                <li>• Nhiệt độ phòng thoải mái</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                            <div class="text-3xl mb-2">⏰</div>
+                            <h4 class="font-semibold text-purple-800 mb-2">Thời gian</h4>
+                            <ul class="text-sm text-purple-700 text-left space-y-1">
+                                <li>• Buổi sáng: Tăng năng lượng tích cực</li>
+                                <li>• Buổi trưa: Giảm stress học tập</li>
+                                <li>• Buổi tối: Chuẩn bị giấc ngủ ngon</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                            <div class="text-3xl mb-2">🧘</div>
+                            <h4 class="font-semibold text-orange-800 mb-2">Tư thế</h4>
+                            <ul class="text-sm text-orange-700 text-left space-y-1">
+                                <li>• Ngồi thẳng lưng</li>
+                                <li>• Vai thư giãn tự nhiên</li>
+                                <li>• Tay đặt nhẹ trên đùi</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-pink-100 to-purple-100 p-4 rounded-lg">
+                        <h4 class="font-semibold text-purple-800 mb-2">🌟 Lợi ích của nhạc thiền định</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">😌</div>
+                                <div class="text-purple-700">Giảm stress</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">🧠</div>
+                                <div class="text-purple-700">Tăng tập trung</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">💤</div>
+                                <div class="text-purple-700">Ngủ ngon hơn</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-1">❤️</div>
+                                <div class="text-purple-700">Cân bằng cảm xúc</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <button onclick="playRelaxingMusic()" class="bg-pink-500 text-white px-6 py-2 rounded-lg hover:bg-pink-600 transition-colors">
+                            🎵 Quay lại nghe nhạc
+                        </button>
+                    </div>
+                </div>
+            `;
+            recordActivity('zen-room', 'Xem mẹo nghe nhạc thư giãn');
+        }
+
+        function completeMusicMeditation() {
+            showToast('🎵 Hoàn thành thiền định với nhạc! Tâm hồn đã được thanh lọc!');
+            recordActivity('zen-room', 'Hoàn thành phiên thiền định với nhạc');
+            
+            // Show emotion check after music meditation
+            setTimeout(() => {
+                document.getElementById('zen-content').innerHTML = `
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">✨🎵</div>
+                        <h3 class="text-xl font-semibold mb-4">Hoàn thành thiền định với nhạc!</h3>
+                        <p class="text-gray-600 mb-6">Cảm xúc của bạn sau khi nghe nhạc thư giãn?</p>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+                            <button onclick="recordPostMusicEmotion('very-happy')" class="emotion-btn bg-green-100 hover:bg-green-200 p-3 rounded-lg text-center transition-colors">
+                                <div class="text-3xl mb-1">😄</div>
+                                <div class="text-sm">Rất vui</div>
+                            </button>
+                            <button onclick="recordPostMusicEmotion('happy')" class="emotion-btn bg-blue-100 hover:bg-blue-200 p-3 rounded-lg text-center transition-colors">
+                                <div class="text-3xl mb-1">😊</div>
+                                <div class="text-sm">Vui</div>
+                            </button>
+                            <button onclick="recordPostMusicEmotion('peaceful')" class="emotion-btn bg-purple-100 hover:bg-purple-200 p-3 rounded-lg text-center transition-colors">
+                                <div class="text-3xl mb-1">😇</div>
+                                <div class="text-sm">Bình yên</div>
+                            </button>
+                            <button onclick="recordPostMusicEmotion('relaxed')" class="emotion-btn bg-pink-100 hover:bg-pink-200 p-3 rounded-lg text-center transition-colors">
+                                <div class="text-3xl mb-1">😌</div>
+                                <div class="text-sm">Thư giãn</div>
+                            </button>
+                            <button onclick="recordPostMusicEmotion('energized')" class="emotion-btn bg-yellow-100 hover:bg-yellow-200 p-3 rounded-lg text-center transition-colors">
+                                <div class="text-3xl mb-1">🤗</div>
+                                <div class="text-sm">Tràn năng lượng</div>
+                            </button>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <p class="text-sm text-blue-700 mb-3">🎯 Âm nhạc đã giúp cân bằng cảm xúc của bạn</p>
+                            <button onclick="viewEmotionMap()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                                Xem bản đồ cảm xúc
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }, 2000);
+        }
+
+        function recordPostMusicEmotion(emotion) {
+            const emotions = {
+                'very-happy': 'Rất vui 😄',
+                'happy': 'Vui 😊',
+                'peaceful': 'Bình yên 😇',
+                'relaxed': 'Thư giãn 😌',
+                'energized': 'Tràn năng lượng 🤗'
+            };
+            
+            recordActivity('emotion', `Cảm xúc sau nghe nhạc: ${emotions[emotion]}`);
+            showToast(`Đã ghi nhận cảm xúc: ${emotions[emotion]}`);
+            
+            // Play celebration sound for positive emotions
+            if (emotion === 'very-happy' || emotion === 'energized') {
+                playSound('celebration');
+            } else {
+                playSound('zen');
+            }
+        }
+
+        function readInspiration() {
+            document.getElementById('zen-content').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">📖 Góc truyền cảm hứng</div>
+                    <p class="text-gray-600 mb-6">Những câu chuyện vui vẻ và tích cực để nâng cao tinh thần</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <button onclick="readStory('butterfly')" class="bg-gradient-to-br from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-white p-4 rounded-lg transition-all transform hover:scale-105">
+                            <div class="text-3xl mb-2">🦋</div>
+                            <div class="font-bold">Con bướm nhỏ</div>
+                            <div class="text-sm opacity-90">Câu chuyện về sự kiên trì</div>
+                        </button>
+                        
+                        <button onclick="readStory('star')" class="bg-gradient-to-br from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white p-4 rounded-lg transition-all transform hover:scale-105">
+                            <div class="text-3xl mb-2">⭐</div>
+                            <div class="font-bold">Ngôi sao nhỏ</div>
+                            <div class="text-sm opacity-90">Về việc tỏa sáng theo cách riêng</div>
+                        </button>
+                        
+                        <button onclick="readStory('tree')" class="bg-gradient-to-br from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white p-4 rounded-lg transition-all transform hover:scale-105">
+                            <div class="text-3xl mb-2">🌳</div>
+                            <div class="font-bold">Cây tre nhỏ</div>
+                            <div class="text-sm opacity-90">Bài học về sự linh hoạt</div>
+                        </button>
+                        
+                        <button onclick="readStory('rainbow')" class="bg-gradient-to-br from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white p-4 rounded-lg transition-all transform hover:scale-105">
+                            <div class="text-3xl mb-2">🌈</div>
+                            <div class="font-bold">Cầu vồng sau mưa</div>
+                            <div class="text-sm opacity-90">Về hy vọng và lạc quan</div>
+                        </button>
+                    </div>
+                    
+                    <div id="story-content" class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-6 min-h-[200px] flex items-center justify-center">
+                        <div class="text-center text-gray-500">
+                            <div class="text-6xl mb-4">📚</div>
+                            <h3 class="text-xl font-semibold text-gray-700 mb-2">Chọn một câu chuyện</h3>
+                            <p class="text-gray-600">Mỗi câu chuyện mang một thông điệp tích cực!</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            recordActivity('zen-room', 'Vào góc truyền cảm hứng');
+        }
+
+        function readStory(storyType) {
+            const stories = {
+                'butterfly': {
+                    title: '🦋 Con bướm nhỏ và hành trình tuyệt vời',
+                    content: `
+                        <div class="text-left space-y-4">
+                            <p class="text-gray-700 leading-relaxed">
+                                Ngày xưa, có một con sâu bướm nhỏ tên là Bi. Bi luôn cảm thấy mình chậm chạp và xấu xí so với những con ong, con chim bay lượn tự do trên trời.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                "Tại sao mình lại chậm chạp thế này?" Bi thường tự hỏi khi nhìn thấy những con ong bay nhanh như tên bắn.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Một ngày, Bi gặp một con bướm già và chia sẻ nỗi buồn của mình. Con bướm già mỉm cười: "Con ơi, mỗi sinh vật đều có thời điểm tỏa sáng riêng. Hãy kiên nhẫn và tin tưởng vào bản thân."
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Sau một thời gian trong kén, Bi biến thành một con bướm tuyệt đẹp với đôi cánh rực rỡ sắc màu. Giờ đây, Bi bay nhẹ nhàng và thanh thoát, khiến tất cả mọi người phải trầm trồ.
+                            </p>
+                            <div class="bg-yellow-100 p-4 rounded-lg border-l-4 border-yellow-500">
+                                <p class="text-yellow-800 font-semibold">💡 Thông điệp:</p>
+                                <p class="text-yellow-700">Mỗi người đều có thời điểm tỏa sáng riêng. Hãy kiên nhẫn với bản thân và tin rằng bạn sẽ trở thành phiên bản tốt nhất của chính mình!</p>
+                            </div>
+                        </div>
+                    `,
+                    color: 'from-yellow-100 to-orange-100'
+                },
+                'star': {
+                    title: '⭐ Ngôi sao nhỏ và ánh sáng độc đáo',
+                    content: `
+                        <div class="text-left space-y-4">
+                            <p class="text-gray-700 leading-relaxed">
+                                Trên bầu trời đêm, có một ngôi sao nhỏ tên là Sao. Không giống như những ngôi sao khác sáng chói, Sao chỉ tỏa ra ánh sáng nhẹ nhàng, dịu dàng.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                "Tại sao mình không sáng như các bạn khác?" Sao buồn bã tự hỏi khi nhìn thấy những ngôi sao lớn chiếu sáng rực rỡ.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Một đêm, Sao gặp một cô bé đang lạc đường trong rừng. Ánh sáng dịu dàng của Sao không làm cô bé chói mắt, mà giúp cô bé nhìn rõ đường về nhà một cách an toàn.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                "Cảm ơn ngôi sao nhỏ! Ánh sáng của bạn vừa đủ để em không sợ hãi và tìm được đường về," cô bé nói với nụ cười tươi.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Từ đó, Sao hiểu rằng mình không cần sáng nhất, chỉ cần tỏa sáng theo cách riêng để giúp đỡ những ai cần.
+                            </p>
+                            <div class="bg-purple-100 p-4 rounded-lg border-l-4 border-purple-500">
+                                <p class="text-purple-800 font-semibold">💡 Thông điệp:</p>
+                                <p class="text-purple-700">Bạn không cần phải giống ai khác. Hãy tỏa sáng theo cách riêng của mình, vì chính điều đó làm bạn trở nên đặc biệt!</p>
+                            </div>
+                        </div>
+                    `,
+                    color: 'from-purple-100 to-pink-100'
+                },
+                'tree': {
+                    title: '🌳 Cây tre nhỏ và bài học về sự linh hoạt',
+                    content: `
+                        <div class="text-left space-y-4">
+                            <p class="text-gray-700 leading-relaxed">
+                                Trong một khu rừng, có một cây tre nhỏ tên là Tre. Tre luôn ngưỡng mộ những cây sồi to lớn, vững chắc và không bao giờ cúi đầu trước gió bão.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                "Ước gì mình cũng mạnh mẽ và cứng cáp như các anh sồi," Tre thường nghĩ khi thấy mình luôn phải cúi mình trước gió.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Một ngày, cơn bão lớn ập đến. Những cây sồi to lớn cố gắng chống chọi với gió, nhưng cuối cùng nhiều cây đã bị gãy đổ vì quá cứng cáp.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Trong khi đó, Tre cúi mình theo gió, uốn cong nhưng không gãy. Khi bão tan, Tre vẫn đứng vững, còn nhiều cây sồi đã ngã.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Một cây sồi già nói với Tre: "Con ơi, sức mạnh thật sự không phải là cứng cáp, mà là biết uốn cong khi cần thiết để vượt qua khó khăn."
+                            </p>
+                            <div class="bg-green-100 p-4 rounded-lg border-l-4 border-green-500">
+                                <p class="text-green-800 font-semibold">💡 Thông điệp:</p>
+                                <p class="text-green-700">Sự linh hoạt và khả năng thích nghi là những phẩm chất quý báu. Đôi khi, biết "cúi đầu" trước khó khăn sẽ giúp chúng ta vượt qua và trở nên mạnh mẽ hơn!</p>
+                            </div>
+                        </div>
+                    `,
+                    color: 'from-green-100 to-blue-100'
+                },
+                'rainbow': {
+                    title: '🌈 Cầu vồng sau mưa và hy vọng',
+                    content: `
+                        <div class="text-left space-y-4">
+                            <p class="text-gray-700 leading-relaxed">
+                                Có một cô bé tên Hoa luôn sợ những ngày mưa. Mỗi khi trời âm u, Hoa lại cảm thấy buồn và lo lắng.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                "Tại sao phải có mưa? Mưa làm mọi thứ ướt át và buồn bã," Hoa thường phàn nàn với bà ngoại.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Bà ngoại mỉm cười: "Con ơi, hãy kiên nhẫn chờ đợi. Sau mưa sẽ có điều gì đó tuyệt vời lắm."
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Một ngày mưa to, Hoa ngồi buồn bã bên cửa sổ. Đột nhiên, mưa tạnh và ánh nắng chiếu qua những giọt nước. Một cầu vồng tuyệt đẹp xuất hiện trên bầu trời!
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                "Bà ơi! Cầu vồng đẹp quá!" Hoa hét lên vui sướng. Bà ngoại ôm Hoa: "Đấy con, không có mưa thì làm sao có cầu vồng được?"
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Từ đó, mỗi khi gặp khó khăn, Hoa luôn nhớ rằng sau mưa sẽ có cầu vồng, sau khó khăn sẽ có niềm vui.
+                            </p>
+                            <div class="bg-pink-100 p-4 rounded-lg border-l-4 border-pink-500">
+                                <p class="text-pink-800 font-semibold">💡 Thông điệp:</p>
+                                <p class="text-pink-700">Những khó khăn trong cuộc sống giống như cơn mưa - chúng sẽ qua đi và để lại những điều tuyệt vời. Hãy luôn giữ hy vọng và lạc quan!</p>
+                            </div>
+                        </div>
+                    `,
+                    color: 'from-pink-100 to-red-100'
+                }
+            };
+            
+            const story = stories[storyType];
+            document.getElementById('story-content').innerHTML = `
+                <div class="bg-gradient-to-br ${story.color} rounded-lg p-6 w-full">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">${story.title}</h3>
+                    ${story.content}
+                    <div class="mt-6 text-center">
+                        <button onclick="shareStoryFeeling('${storyType}')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors mr-3">
+                            💝 Chia sẻ cảm xúc
+                        </button>
+                        <button onclick="readInspiration()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                            📚 Đọc câu chuyện khác
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            playSound('happy');
+            recordActivity('zen-room', `Đọc câu chuyện: ${story.title}`);
+        }
+
+        function shareStoryFeeling(storyType) {
+            const storyTitles = {
+                'butterfly': 'Con bướm nhỏ',
+                'star': 'Ngôi sao nhỏ', 
+                'tree': 'Cây tre nhỏ',
+                'rainbow': 'Cầu vồng sau mưa'
+            };
+            
+            document.getElementById('story-content').innerHTML = `
+                <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-6 w-full">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">💝 Chia sẻ cảm xúc về câu chuyện</h3>
+                    <p class="text-gray-600 mb-6 text-center">Câu chuyện "${storyTitles[storyType]}" khiến bạn cảm thấy thế nào?</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                        <button onclick="recordStoryEmotion('inspired', '${storyType}')" class="emotion-btn bg-yellow-100 hover:bg-yellow-200 p-3 rounded-lg text-center transition-colors">
+                            <div class="text-3xl mb-1">✨</div>
+                            <div class="text-sm">Được truyền cảm hứng</div>
+                        </button>
+                        <button onclick="recordStoryEmotion('happy', '${storyType}')" class="emotion-btn bg-green-100 hover:bg-green-200 p-3 rounded-lg text-center transition-colors">
+                            <div class="text-3xl mb-1">😊</div>
+                            <div class="text-sm">Vui vẻ</div>
+                        </button>
+                        <button onclick="recordStoryEmotion('thoughtful', '${storyType}')" class="emotion-btn bg-blue-100 hover:bg-blue-200 p-3 rounded-lg text-center transition-colors">
+                            <div class="text-3xl mb-1">🤔</div>
+                            <div class="text-sm">Suy ngẫm</div>
+                        </button>
+                        <button onclick="recordStoryEmotion('motivated', '${storyType}')" class="emotion-btn bg-orange-100 hover:bg-orange-200 p-3 rounded-lg text-center transition-colors">
+                            <div class="text-3xl mb-1">💪</div>
+                            <div class="text-sm">Có động lực</div>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-lg mb-4">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Chia sẻ suy nghĩ của bạn:</label>
+                        <textarea id="story-thought" placeholder="Câu chuyện này dạy bạn điều gì? Bạn sẽ áp dụng thông điệp này như thế nào trong cuộc sống?" 
+                                  class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="submitStoryReflection('${storyType}')" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-2 rounded-lg transition-colors mr-3">
+                            📝 Gửi suy ngẫm
+                        </button>
+                        <button onclick="readInspiration()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                            🔙 Quay lại
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function recordStoryEmotion(emotion, storyType) {
+            const emotions = {
+                'inspired': 'Được truyền cảm hứng ✨',
+                'happy': 'Vui vẻ 😊',
+                'thoughtful': 'Suy ngẫm 🤔',
+                'motivated': 'Có động lực 💪'
+            };
+            
+            const storyTitles = {
+                'butterfly': 'Con bướm nhỏ',
+                'star': 'Ngôi sao nhỏ',
+                'tree': 'Cây tre nhỏ', 
+                'rainbow': 'Cầu vồng sau mưa'
+            };
+            
+            recordActivity('emotion', `Cảm xúc sau đọc "${storyTitles[storyType]}": ${emotions[emotion]}`);
+            showToast(`Đã ghi nhận cảm xúc: ${emotions[emotion]}`);
+            
+            if (emotion === 'inspired' || emotion === 'motivated') {
+                playSound('celebration');
+            } else {
+                playSound('happy');
+            }
+        }
+
+        function submitStoryReflection(storyType) {
+            const thought = document.getElementById('story-thought').value;
+            const storyTitles = {
+                'butterfly': 'Con bướm nhỏ',
+                'star': 'Ngôi sao nhỏ',
+                'tree': 'Cây tre nhỏ',
+                'rainbow': 'Cầu vồng sau mưa'
+            };
+            
+            if (thought.trim()) {
+                recordActivity('zen-room', `Suy ngẫm về "${storyTitles[storyType]}": ${thought.substring(0, 50)}...`);
+                showToast('Đã lưu suy ngẫm của bạn! Cảm ơn bạn đã chia sẻ! 💝');
+                playSound('success');
+                
+                setTimeout(() => {
+                    readInspiration();
+                }, 2000);
+            } else {
+                showToast('Hãy chia sẻ suy nghĩ của bạn trước khi gửi! 📝');
+            }
+        }
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'998cdd7fe1f6e6ca',t:'MTc2MjE4MzMyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
